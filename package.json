@@ -1,0 +1,21 @@
+{
+  "name": "formo-docs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Formo — forms as objects for Vue, React, and React Native.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bmidget/formo.git"
+  },
+  "homepage": "https://bmidget.github.io/formo/",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
