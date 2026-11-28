@@ -3,10 +3,13 @@ layout: home
 
 hero:
   name: Formo
-  text: Forms as objects, everywhere
-  tagline: Define your form once as an object or schema — validate, theme, and render it across Vue 3, React, and React Native.
+  text: One form definition. Every framework.
+  tagline: Share Zod schemas, Laravel rules, and form objects across Vue 3, React, and React Native — without rewriting validation or giving up layout control.
   actions:
     - theme: brand
+      text: Explore Ecosystem
+      link: /ecosystem
+    - theme: alt
       text: formo-vue
       link: https://bmidget.github.io/formo-vue/
     - theme: alt
@@ -17,10 +20,36 @@ hero:
       link: https://bmidget.github.io/formo-react-native/
 
 features:
-  - title: Forms as Objects
-    details: Define fields, nested subforms, repeatable blueprints, and rules in one plain object or fluent builder — then inspect, validate, and mutate anywhere.
-  - title: Shared Schema & Model Layer
-    details: Generate forms directly from Laravel FormRequests, Zod schemas, JSON Schema, OpenAPI, or IR v1 JSON with zero framework coupling.
-  - title: Views, Not Widget Lock-In
-    details: Swap controls, slot around inputs, or bundle custom view themes — from Tailwind, Nuxt UI, and shadcn-vue to React DOM and React Native.
+  - title: Share One Zod or Laravel Schema Everywhere
+    details: Define your model once in Zod, Laravel FormRequest rules, OpenAPI, or JSON Schema. Formo derives field types, labels, checklists, and validation across Vue, React, and React Native.
+  - title: Forms as Objects, Not Template Boilerplate
+    details: Access form.validate(), form.errors, form.val(), and form.load() anywhere in code — with nested subforms, repeatable blueprints, and conditional rules built in.
+  - title: Bring Your Own UI & Layout
+    details: Auto-render with Tailwind, Nuxt UI, shadcn-vue, or native RN controls, or drop into <FormoField> slots/render-props to place labels, inputs, and errors anywhere.
+  - title: Zero-Copy Backend Sync
+    details: Map Laravel 422 validation errors onto nested fields, handle Sanctum XSRF/419 retries, and keep live external model updates in sync without clobbering user edits.
 ---
+
+## One Schema, Three Renderers
+
+Write your schema once (with **Zod**, **Laravel**, or **JSON Schema**) and project it into any Formo package using `only`, `except`, `readOnly`, and field overrides:
+
+```ts
+import { z } from 'zod'
+import { fromZod, formFromModel } from 'formo-vue/schema' // or 'formo-react/schema' or 'formo-react-native/schema'
+
+export const UserSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  role: z.enum(['admin', 'editor', 'viewer']),
+  newsletter: z.boolean().default(true),
+})
+
+// Same model, projected into Vue, React, or React Native:
+const model = fromZod(UserSchema, { toJSONSchema: z.toJSONSchema })
+const definition = formFromModel(model, {
+  only: ['name', 'email', 'role', 'newsletter'],
+})
+```
+
+Then render `definition` with `<FormoForm :form="definition" />` in Vue, `<FormoForm form={definition} />` in React, or `<FormoForm form={definition} />` in React Native — keeping identical validation rules, labels, and field paths across web and mobile.
