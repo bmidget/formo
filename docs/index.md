@@ -24,11 +24,13 @@ features:
     details: Define your model once in Zod, Laravel FormRequest rules, OpenAPI, or JSON Schema. Formo derives field types, labels, checklists, and validation across Vue, React, and React Native.
   - title: Forms as Objects, Not Template Boilerplate
     details: Access form.validate(), form.errors, form.val(), and form.load() anywhere in code — with nested subforms, repeatable blueprints, and conditional rules built in.
-  - title: Bring Your Own UI & Layout
-    details: Auto-render with Tailwind, Nuxt UI, shadcn-vue, or native RN controls, or drop into <FormoField> slots/render-props to place labels, inputs, and errors anywhere.
+  - title: Bring Your Own Style (Not a UI Library)
+    details: Formo ships with clean defaults, but it is not a component theme or widget kit. Plug in shadcn, Nuxt UI, Radix, React Native Paper, or style any layer with Tailwind / NativeWind classes.
   - title: Zero-Copy Backend Sync
     details: Map Laravel 422 validation errors onto nested fields, handle Sanctum XSRF/419 retries, and keep live external model updates in sync without clobbering user edits.
 ---
+
+> **Bring Your Own Style:** Formo exists to help you **control your forms**—not to replace your design system. Although it ships with clean defaults, Formo is **not a UI component library**. Wire in **shadcn** (`shadcn-vue` / `shadcn/ui`), **Nuxt UI**, **Radix**, or **React Native Paper**, or style every layer directly with **Tailwind CSS** and **NativeWind** classes.
 
 ## One Schema, Three Renderers
 
