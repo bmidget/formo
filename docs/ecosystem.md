@@ -1,3 +1,7 @@
+---
+next: false
+---
+
 # Formo Ecosystem
 
 Formo separates **form logic** (fields, subforms, repeatable groups, validation, outcomes, and model/schema projection) from **rendering** (your components, views, and styling).

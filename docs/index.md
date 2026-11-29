@@ -12,12 +12,15 @@ hero:
     - theme: alt
       text: formo-vue
       link: https://bmidget.github.io/formo-vue/
+      target: _self
     - theme: alt
       text: formo-react
       link: https://bmidget.github.io/formo-react/
+      target: _self
     - theme: alt
       text: formo-react-native
       link: https://bmidget.github.io/formo-react-native/
+      target: _self
 
 features:
   - title: Share One Zod or Laravel Schema Everywhere
